@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Buddy</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090914;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #25243b;
+}
+.logo{font-size:23px;font-weight:bold;color:#a855f7}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{
+ padding:65px 25px;
+ text-align:center;
+ background:radial-gradient(circle at top,#30105d,#090914 70%);
+}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero h1 span{color:#a855f7}
+.hero p{color:#c5c4d8;line-height:1.6}
+button{
+ background:#7628ef;
+ color:white;
+ border:none;
+ padding:13px 20px;
+ border-radius:12px;
+ cursor:pointer;
+ margin:8px 0;
+ font-weight:bold;
+}
+button:hover{background:#934cff}
+.container{padding:25px;max-width:1000px;margin:auto}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:#151526;
+ border:1px solid #30264e;
+ padding:22px;
+ border-radius:18px;
+ margin-bottom:15px;
+}
+.card h3{color:#c084fc;margin-bottom:12px}
+textarea,input{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ background:#0c0c19;
+ color:white;
+ border:1px solid #494064;
+ border-radius:10px;
+}
+.result{
+ white-space:pre-wrap;
+ color:#ddd;
+ margin-top:15px;
+ line-height:1.6;
+}
+footer{text-align:center;padding:30px;color:#888}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🎓 Study Buddy</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#tools">Tools</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Study <span>Smart</span><br>Not Hard</h1>
+<p>Your personal study companion.<br>
+Summarize notes, revise topics and practice quizzes.</p>
+<button onclick="document.getElementById('tools').scrollIntoView()">Get Started 🚀</button>
+</section>
+
+<div class="container" id="tools">
+
+<div class="cards">
+
+<div class="card">
+<h3>📝 Notes Shortener</h3>
+<p>Apne notes ko short kar aur revision easy bana.</p>
+<textarea id="notes" placeholder="Paste your notes here..."></textarea>
+<button onclick="summarize()">Summarize Notes</button>
+<div class="result" id="summary"></div>
+</div>
+
+<div class="card">
+<h3>🧠 Quick Quiz</h3>
+<p>India ki capital kya hai?</p>
+<button onclick="answer(false)">Mumbai</button>
+<button onclick="answer(true)">New Delhi</button>
+<button onclick="answer(false)">Kolkata</button>
+<div class="result" id="quizresult"></div>
+</div>
+
+<div class="card">
+<h3>📚 Flashcards</h3>
+<p id="question">HTML ka full form kya hai?</p>
+<button onclick="flip()">Show Answer</button>
+<button onclick="next()">Next Card</button>
+</div>
+
+<div class="card">
+<h3>📈 Study Motivation</h3>
+<p>Small progress is still progress.</p>
+<button onclick="motivate()">Get Motivation</button>
+<div class="result" id="motivation"></div>
+</div>
+
+</div>
+</div>
+
+<footer>Made with 💜 for Students | Study Buddy</footer>
+
+<script>
+function summarize(){
+ let text=document.getElementById("notes").value.trim();
+ if(!text){
+ document.getElementById("summary").innerText="Pehle apne notes paste karo!";
+ return;
+ }
+ let sentences=text.split(/[.!?]+/).filter(s=>s.trim());
+ let short=sentences.slice(0,3).join(". ");
+ document.getElementById("summary").innerText=
+ "Quick Revision:\n"+short;
+}
+
+function answer(correct){
+ document.getElementById("quizresult").innerText=
+ correct?"🎉 Correct Answer!":"❌ Try Again!";
+}
+
+let cards=[
+ ["HTML ka full form?","HyperText Markup Language"],
+ ["CSS ka use?","Website styling ke liye"],
+ ["JavaScript kya karta hai?","Website ko interactive banata hai"],
+ ["CPU ka full form?","Central Processing Unit"]
+];
+let index=0,showing=false;
+
+function flip(){
+ showing=!showing;
+ document.getElementById("question").innerText=
+ showing?cards[index][1]:cards[index][0];
+}
+function next(){
+ index=(index+1)%cards.length;
+ showing=false;
+ document.getElementById("question").innerText=cards[index][0];
+}
+function motivate(){
+ let quotes=[
+ "Keep going! You are improving 💜",
+ "One chapter at a time!",
+ "Believe in your hard work!",
+ "Your future self will thank you!"
+ ];
+ document.getElementById("motivation").innerText=
+ quotes[Math.floor(Math.random()*quotes.length)];
+}
+</script>
+
+</body>
+</html>
